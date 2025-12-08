@@ -1,11 +1,19 @@
-import java.util.function.Predicate;
+import java.util.function.Consumer;
 
 public class App {
     public static void main(String[] args) throws Exception {
         
-        Predicate<Student> isApproved = student -> student.getScore() >= 3.0;
+        Consumer<Student> studentConsumer = student -> {
+            if(student.isActive()){
+                student.setScore(5.0);
+                System.out.println("Active student "+student);
+            }else{
+                student.setScore(0.0);
+                System.out.println("Inactive student "+student);
+            }
+        };
 
-        System.out.println(isApproved.test(new Student(4.0)));
+        studentConsumer.accept(new Student(true));
 
     }
 }
