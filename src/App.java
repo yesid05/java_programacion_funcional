@@ -1,11 +1,11 @@
-import java.util.function.Function;
+import java.util.function.Predicate;
 
 public class App {
     public static void main(String[] args) throws Exception {
         
-        Function<Integer, Integer> square = x -> x*x;
+        Predicate<Integer> isOdd = x -> x % 2 == 1;
 
-        System.out.println(square.apply(5));
+        System.out.println(isOdd.test(9));
 
     }
 }
