@@ -1,11 +1,11 @@
-import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 public class App {
     public static void main(String[] args) throws Exception {
         
-        Supplier<Student> studentSupplier = () -> new Student(true);
+        UnaryOperator<String> quote = text -> "\"" + text + "\"!";
 
-        System.out.println("Student "+studentSupplier.get());
+        System.out.println(quote.apply("Hello World"));
 
     }
 }
