@@ -1,11 +1,11 @@
-import java.util.function.UnaryOperator;
+import java.util.function.BiFunction;
 
 public class App {
     public static void main(String[] args) throws Exception {
         
-        UnaryOperator<String> quote = text -> "\"" + text + "\"!";
+        BiFunction<Integer, Integer, Integer> multiply = (x,y) -> x * y;
 
-        System.out.println(quote.apply("Hello World"));
+        System.out.println(multiply.apply(5, 2));
 
     }
 }
