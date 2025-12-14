@@ -1,19 +1,22 @@
-import java.time.LocalDate;
-import java.util.function.Function;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
 
 public class App {
     public static void main(String[] args) throws Exception {
         
-        Function<Integer,String> addZeros = x -> x < 10 ? "0" + x : String.valueOf(x);
+        List<String> heros = getList("Hulk","Iron Man", "Black widow");
 
-        TriFunction<Integer,Integer,Integer, LocalDate> parseDate = (day,month,year) -> LocalDate.parse(year+"-"+addZeros.apply(month)+"-"+addZeros.apply(day));
+        Consumer<String> heroConsumer = hero -> System.out.println(hero); 
+        heros.forEach(heroConsumer);
 
-        System.out.println(parseDate.apply(5, 1, 1994));
+        System.out.println();
+
+        heros.forEach(System.out::println);
 
     }
 
-    @FunctionalInterface 
-    interface TriFunction<A,B,C,D>{
-            D apply(A a,B b,C c);
+    static <T> List<T> getList(T... elements){
+        return Arrays.asList(elements);
     }
 }
