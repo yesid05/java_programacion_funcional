@@ -1,22 +1,37 @@
-import java.util.Arrays;
-import java.util.List;
-import java.util.function.Consumer;
+import java.util.function.BiFunction;
 
 public class App {
     public static void main(String[] args) throws Exception {
         
-        List<String> heros = getList("Hulk","Iron Man", "Black widow");
+        useNumber(() -> 2);
 
-        Consumer<String> heroConsumer = hero -> System.out.println(hero); 
-        heros.forEach(heroConsumer);
+        useBiFunction((x,y) -> x*y);
 
-        System.out.println();
+        useBiFunction((x,y) -> {
+            System.out.println("X "+x+" "+"Y "+y);
+            return x*y;
+        });
 
-        heros.forEach(System.out::println);
+        useEmpty(() -> {});
+
+        useEmpty(() -> {System.out.println("Hello empty");});
 
     }
 
-    static <T> List<T> getList(T... elements){
-        return Arrays.asList(elements);
+
+    static void useBiFunction(BiFunction<Integer,Integer,Integer> biFunction){}
+
+    static void useNumber(GetNumber getNumber){}
+
+    static void useEmpty(Empty empty){}
+
+    @FunctionalInterface
+    interface GetNumber {
+        int get();
+    }
+
+    @FunctionalInterface
+    interface Empty{
+        void empty();
     }
 }
