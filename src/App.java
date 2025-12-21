@@ -3,35 +3,37 @@ import java.util.function.BiFunction;
 public class App {
     public static void main(String[] args) throws Exception {
         
-        useNumber(() -> 2);
+        StringOperation stringOperation = () -> 5;
+        stringOperation.operate("Jhon");
 
-        useBiFunction((x,y) -> x*y);
+        DoOperation doOperation = text -> System.out.println(text);
+        doOperation.doOpperation(5, "Doe");
 
-        useBiFunction((x,y) -> {
-            System.out.println("X "+x+" "+"Y "+y);
-            return x*y;
-        });
-
-        useEmpty(() -> {});
-
-        useEmpty(() -> {System.out.println("Hello empty");});
-
-    }
-
-
-    static void useBiFunction(BiFunction<Integer,Integer,Integer> biFunction){}
-
-    static void useNumber(GetNumber getNumber){}
-
-    static void useEmpty(Empty empty){}
-
-    @FunctionalInterface
-    interface GetNumber {
-        int get();
     }
 
     @FunctionalInterface
-    interface Empty{
-        void empty();
+    interface StringOperation{
+        int getAmount();
+
+        default void operate(String text){
+            int x = getAmount();
+
+            while (x-- > 0) {
+                System.out.println(text+" "+x);
+            }
+        }
     }
+
+    @FunctionalInterface
+    interface DoOperation{
+        void take(String text);
+
+        default void doOpperation(int x,String text){
+            while (x-- > 0) {
+                take(text+" "+x);
+            }
+        }
+
+    }
+
 }
