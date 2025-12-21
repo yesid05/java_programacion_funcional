@@ -1,22 +1,26 @@
+import java.util.function.Function;
+
 public class App {
     public static void main(String[] args) throws Exception {
         
-        App appChain = new App();
+        Function<Integer,Integer> multiplyByThree = x -> {
+            System.out.println("Multiply x "+x+" by 3 ");
+            return x*3;
+        };
 
-        appChain
-            .doHi()
-            .doBye();
+        Function<Integer,Integer> addOne = multiplyByThree.compose(x -> {
+            System.out.println("Add 1 to "+x);
+            return x + 1;
+        });
+            
 
-    }
+        Function<Integer,Integer> square = addOne.andThen(x -> {
+            System.out.println("Squaring "+x);
+            return x*x;
+        });
 
-    public App doHi(){
-        System.out.println("Hi");
-        return this;
-    }
+        System.out.println(square.apply(3));
 
-    public App doBye(){
-        System.out.println("Bye");
-        return this;
     }
 
 }
