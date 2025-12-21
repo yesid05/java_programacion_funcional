@@ -1,39 +1,22 @@
-import java.util.function.BiFunction;
-
 public class App {
     public static void main(String[] args) throws Exception {
         
-        StringOperation stringOperation = () -> 5;
-        stringOperation.operate("Jhon");
+        App appChain = new App();
 
-        DoOperation doOperation = text -> System.out.println(text);
-        doOperation.doOpperation(5, "Doe");
+        appChain
+            .doHi()
+            .doBye();
 
     }
 
-    @FunctionalInterface
-    interface StringOperation{
-        int getAmount();
-
-        default void operate(String text){
-            int x = getAmount();
-
-            while (x-- > 0) {
-                System.out.println(text+" "+x);
-            }
-        }
+    public App doHi(){
+        System.out.println("Hi");
+        return this;
     }
 
-    @FunctionalInterface
-    interface DoOperation{
-        void take(String text);
-
-        default void doOpperation(int x,String text){
-            while (x-- > 0) {
-                take(text+" "+x);
-            }
-        }
-
+    public App doBye(){
+        System.out.println("Bye");
+        return this;
     }
 
 }
