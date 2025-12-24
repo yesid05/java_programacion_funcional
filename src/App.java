@@ -1,25 +1,24 @@
-import java.util.function.Function;
+import java.util.List;
+import java.util.Optional;
 
 public class App {
+
+    public Optional<List<String>> getAnimals(){
+        return Optional.of(List.of("Cat","Dog","Rabbit"));
+    }
+
     public static void main(String[] args) throws Exception {
         
-        Function<Integer,Integer> multiplyByThree = x -> {
-            System.out.println("Multiply x "+x+" by 3 ");
-            return x*3;
-        };
+        App app = new App();
 
-        Function<Integer,Integer> addOne = multiplyByThree.compose(x -> {
-            System.out.println("Add 1 to "+x);
-            return x + 1;
-        });
-            
+        Optional<List<String>> animalOptional = app.getAnimals();
 
-        Function<Integer,Integer> square = addOne.andThen(x -> {
-            System.out.println("Squaring "+x);
-            return x*x;
-        });
+        List<String> animalList = animalOptional.orElseGet(() -> List.of("Lion", "Tiger"));
 
-        System.out.println(square.apply(3));
+        //animalList.forEach(animal -> System.out.println(animal));
+
+        animalOptional.ifPresent(animals -> animals.forEach(System.out::println));
+
 
     }
 
