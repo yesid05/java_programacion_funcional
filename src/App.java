@@ -1,25 +1,25 @@
-import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public class App {
 
-    public Optional<List<String>> getAnimals(){
-        return Optional.of(List.of("Cat","Dog","Rabbit"));
-    }
-
     public static void main(String[] args) throws Exception {
-        
-        App app = new App();
 
-        Optional<List<String>> animalOptional = app.getAnimals();
+        Stream<String> courses = Stream.of("Java","JavaScript","PHP","Python");
 
-        List<String> animalList = animalOptional.orElseGet(() -> List.of("Lion", "Tiger"));
+        //Stream<Integer> coursesLength = courses.map(course -> course.length());
 
-        //animalList.forEach(animal -> System.out.println(animal));
+        //Optional<Integer> courseMax = coursesLength.max((x,y) -> x - y);
 
-        animalOptional.ifPresent(animals -> animals.forEach(System.out::println));
+        //System.out.println(""+courseMax.get());
 
+        //Stream<String> coursesEmphasis = courses.map(course -> course + "!");
 
+        //coursesEmphasis.forEach(System.out::println);
+
+        Stream<String> coursesFind = courses.filter(course -> course.contains("J"));
+
+        coursesFind.forEach(System.out::println);
     }
 
-}
+} 
