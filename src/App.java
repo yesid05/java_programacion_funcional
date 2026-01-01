@@ -1,25 +1,32 @@
-import java.util.Optional;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class App {
 
+    public <T> Stream<T> addOperator(Stream<T> aStream){
+        return aStream.peek(data -> System.out.println("Data "+data+"!"));
+    }
+
     public static void main(String[] args) throws Exception {
 
-        Stream<String> courses = Stream.of("Java","JavaScript","PHP","Python");
+        List<String> coursesList = List.of("Java","JavaScript","PHP","Python");
 
-        //Stream<Integer> coursesLength = courses.map(course -> course.length());
+        Stream<String> coursesStream = coursesList.stream();
 
-        //Optional<Integer> courseMax = coursesLength.max((x,y) -> x - y);
+        //coursesStream
+        //    .map(course -> course + "!")
+        //    .filter(course -> course.contains("J"))
+        //    .forEach(System.out::println);
 
-        //System.out.println(""+courseMax.get());
+        App app = new App();
 
-        //Stream<String> coursesEmphasis = courses.map(course -> course + "!");
+        app.addOperator(
+                coursesStream
+                    .filter(course -> course.contains("J"))
+            )
+            .forEach(System.out::println);
 
-        //coursesEmphasis.forEach(System.out::println);
 
-        Stream<String> coursesFind = courses.filter(course -> course.contains("J"));
-
-        coursesFind.forEach(System.out::println);
     }
 
 } 
