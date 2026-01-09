@@ -1,3 +1,5 @@
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 public class App {
@@ -6,12 +8,13 @@ public class App {
 
         IntStream generateStream = IntStream.iterate(0, x -> x +1);
 
-        generateStream
-            .parallel()
+        List<Integer> numberList = generateStream
             .limit(1000)
             .filter(x -> x % 2 == 0)
-            .forEach(System.out::println);
+            .boxed()
+            .collect(Collectors.toList());
 
+        numberList.forEach(System.out::println);
 
     }
 
